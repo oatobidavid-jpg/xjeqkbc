@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Color Changer</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        
+        .container {
+            text-align: center;
+            background-color: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+            padding: 40px;
+            width: 90%;
+            max-width: 500px;
+        }
+        
+        h1 {
+            color: #333;
+            margin-bottom: 30px;
+            font-size: 2.5rem;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+        }
+        
+        #color-box {
+            width: 200px;
+            height: 200px;
+            background-color: #3498db;
+            margin: 0 auto 30px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            transition: all 0.3s ease;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            font-weight: bold;
+            font-size: 18px;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+        }
+        
+        #color-box:hover {
+            transform: scale(1.03);
+        }
+        
+        #change-color-btn {
+            background-color: antiquewhite;
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            font-size: 1.2rem;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            font-weight: bold;
+        }
+        
+        #change-color-btn:hover {
+            background-color: green;
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+        }
+        
+        #change-color-btn:active {
+            transform: translateY(0);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        .color-code {
+            margin-top: 20px;
+            font-size: 1.2rem;
+            color: blue;
+            font-weight: 500;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Color Changer</h1>
+        <div id="color-box">Click the button!</div>
+        <button id="change-color-btn">Change Color</button>
+        <p class="color-code">Current color: <span id="color-code">#3498db</span></p>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Get DOM elements
+            const colorBox = document.getElementById('color-box');
+            const changeColorBtn = document.getElementById('change-color-btn');
+            const colorCode = document.getElementById('color-code');
+            
+            // Function to generate a random color
+            function getRandomColor() {
+                const letters = '0123456789ABCDEF';
+                let color = '#';
+                for (let i = 0; i < 6; i++) {
+                    color += letters[Math.floor(Math.random() * 16)];
+                }
+                return color;
+            }
+            
+            // Function to calculate text color based on background (for readability)
+            function getTextColor(bgColor) {
+                // Convert hex to RGB
+                const r = parseInt(bgColor.substr(1, 2), 16);
+                const g = parseInt(bgColor.substr(3, 2), 16);
+                const b = parseInt(bgColor.substr(5, 2), 16);
+                
+                // Calculate luminance
+                const luminance = (0.299 * r + 0.587 * g + 0.114 * b) / 255;
+                
+                // Return black or white depending on luminance
+                return luminance > 0.5 ? '#000000' : '#FFFFFF';
+            }
+            
+            // Add event listener to the button
+            changeColorBtn.addEventListener('click', function() {
+                // Generate a random color
+                const randomColor = getRandomColor();
+                
+                // Change the background color of the box
+                colorBox.style.backgroundColor = randomColor;
+                
+                // Update the color code text
+                colorCode.textContent = randomColor;
+                
+                // Change text color for better contrast
+                colorBox.style.color = getTextColor(randomColor);
+                
+                // Update the box text
+                colorBox.textContent = randomColor;
+            });
+            
+            // Add some interactive effects
+            colorBox.addEventListener('mouseover', function() {
+                this.style.transform = 'scale(1.05)';
+                this.style.boxShadow = '0 8px 25px rgba(0, 0, 0, 0.3)';
+            });
+            
+            colorBox.addEventListener('mouseout', function() {
+                this.style.transform = 'scale(1)';
+                this.style.boxShadow = '0 5px 15px rgba(0, 0, 0, 0.2)';
+            });
+        });
+    </script>
+</body>
+</html>
